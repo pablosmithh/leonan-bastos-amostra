@@ -374,6 +374,14 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
 .fita img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform 1.2s var(--ease),filter .6s}
 .fita a:hover img{transform:scale(1.06)}
 
+
+/* mapa da marcação: Google Maps em tons escuros do site + cartão com a morada */
+.mapa{position:relative;max-width:1280px;margin:clamp(56px,9vh,96px) auto 0;height:clamp(320px,46vh,460px);border-radius:10px;overflow:hidden;border:1px solid var(--linha);background:#1a120d;box-shadow:0 40px 90px -50px rgba(0,0,0,.9)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) sepia(.35) hue-rotate(-12deg) brightness(.92) contrast(.92)}
+.mapa-cartao{position:absolute;left:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);z-index:2;display:grid;gap:10px;justify-items:start;padding:22px 24px;border-radius:8px;background:rgba(16,11,8,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--linha);max-width:min(360px,calc(100% - 28px))}
+.mapa-cartao .olho{margin:0}
+.mapa-morada{margin:0;font:500 clamp(24px,2.2vw,32px)/1.15 var(--serif);color:var(--creme)}
+@media (max-width:760px){.mapa{height:auto;display:flex;flex-direction:column}.mapa iframe{position:relative;height:280px}.mapa-cartao{position:relative;left:auto;bottom:auto;max-width:none;border-radius:0;border:0;border-top:1px solid var(--linha)}}
 @media (max-width:1180px){.topo nav{display:none}}
 @media (max-width:1100px){
   .frascos{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:9vw}
@@ -745,8 +753,16 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
         <div><dt>Segunda a sexta</dt><dd>10:00 – 19:00</dd></div>
         <div><dt>Sábado</dt><dd>10:00 – 18:00</dd></div>
         <div><dt>Telefone</dt><dd><a href="tel:+351913903468">+351 913 903 468</a></dd></div>
-        <div><dt>Onde</dt><dd>Lisboa</dd></div>
+        <div><dt>Onde</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a%20Ilha%20do%20Faial%203%2C%20Lisboa" target="_blank" rel="noopener">Praça Ilha do Faial, 3 · Lisboa</a></dd></div>
       </dl>
+    </div>
+    <div class="mapa" data-entra>
+      <iframe title="Mapa: Praça Ilha do Faial, 3, Lisboa" src="https://www.google.com/maps?q=Pra%C3%A7a%20Ilha%20do%20Faial%203%2C%20Lisboa&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="mapa-cartao">
+        <p class="olho">Onde estamos</p>
+        <p class="mapa-morada">Praça Ilha do Faial, 3<br>Lisboa</p>
+        <a class="botao" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a%20Ilha%20do%20Faial%203%2C%20Lisboa" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
     </div>
   </section>
 </main>
