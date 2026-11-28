@@ -868,5 +868,6 @@ KIT.iniciar();
   ScrollTrigger.create({ trigger: hero, start: "bottom 80%", endTrigger: "#marcacao", end: "top 60%", onToggle: function (s) { fl.classList.toggle("ver", s.isActive); } });
 })();
 </script>
+<script>/* cartela: as 7 fotos carregam logo depois da página (no celular o arco não fica vazio) */addEventListener("load",function(){setTimeout(function(){document.querySelectorAll("#cor .vitrine img").forEach(function(i){i.loading="eager";});},800);});</script>
 </body>
 </html>
