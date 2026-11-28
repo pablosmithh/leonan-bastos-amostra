@@ -99,7 +99,8 @@ h2{font-size:clamp(40px,5.4vw,86px);line-height:.98;letter-spacing:-.012em}
 .diptico{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--noite);overflow:hidden}
 .diptico figure{position:relative;margin:0;height:min(100vh,62.5vw);overflow:hidden}
 .diptico img{width:100%;height:100%;object-fit:cover;will-change:transform}
-.diptico figcaption{position:absolute;z-index:2;bottom:22px;font:500 14px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.diptico figcaption{position:absolute;z-index:2;bottom:clamp(34px,5.5vh,56px);display:grid;gap:6px;font:500 14px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.diptico figcaption small{font:400 14px/1.2 var(--sans);letter-spacing:.06em;text-transform:none;opacity:.8}
 .diptico figure:first-child figcaption{left:var(--rand)}
 .diptico figure:last-child figcaption{right:var(--rand)}
 .diptico .frase{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:min(860px,90vw);text-align:center;pointer-events:none}
@@ -175,7 +176,10 @@ h2{font-size:clamp(40px,5.4vw,86px);line-height:.98;letter-spacing:-.012em}
 /* frasco 3D: estúdio limpo (sem mármore), o frasco gira com o rato/dedo; sem WebGL fica a fotografia */
 .frasco figure.f3d{background:radial-gradient(120% 78% at 50% 30%,#ffffff 0%,#f5f1ec 48%,#e8e0d6 100%)}
 .frasco figure:not(.f3d){display:grid;place-items:center;background:radial-gradient(120% 78% at 50% 30%,#ffffff 0%,#f5f1ec 48%,#e8e0d6 100%)}
-.frasco figure:not(.f3d)::after{content:"LB";font:500 72px/1 var(--serif);letter-spacing:-.05em;color:#b88a42}
+.frasco figure:not(.f3d):not(.real)::after{content:"LB";font:500 72px/1 var(--serif);letter-spacing:-.05em;color:#b88a42}
+/* v6: frasco REAL recortado (sem mármore) sobre o mesmo fundo claro */
+.frasco figure.real{display:block}
+.frasco figure.real img{position:absolute;left:9%;right:9%;top:13%;bottom:5%;width:82%;height:82%;object-fit:contain;object-position:50% 100%}
 .f3d-tela{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-4px}
 .f3d-tela:active{cursor:grabbing}
 .f3d-dica{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 14px/1 var(--sans);letter-spacing:.06em;color:#7d6b58;pointer-events:none;transition:opacity .5s}
@@ -307,11 +311,13 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
 /* sem arco: a cliente recortada à frente da palavra; atrás dela, uma luz de estúdio NO TOM do fundo original da foto (medido), para o cabelo fino assentar sem halo */
 @property --luz{syntax:"<color>";inherits:true;initial-value:#9ba7b6}
 .cartela{--luz:#9ba7b6;transition:--tom 1s var(--ease),--claro 1s var(--ease),--luz 1s var(--ease)}
-.vitrine .estudio{position:absolute;z-index:1;left:50%;top:47%;width:min(680px,124%);aspect-ratio:1/1.12;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,var(--luz) 0%,var(--luz) 52%,color-mix(in srgb,var(--luz) 45%,transparent) 76%,transparent 100%)}
+.vitrine .estudio{display:none}
 .palavra-tom{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);margin:0;text-align:center;font:600 min(14vw,calc(84vw / var(--n,6)))/.8 var(--serif);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;color:var(--claro);opacity:.82;pointer-events:none;user-select:none;z-index:2}
 .cartela .grade>div:first-child{position:relative;z-index:3}
-.vitrine figure{position:relative;z-index:3;margin:0;width:min(500px,90%);aspect-ratio:4/5}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:0;transform:translateY(18px) scale(1.02);transition:opacity .9s var(--ease),transform 1.4s var(--ease);-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 98%);mask-image:linear-gradient(180deg,#000 74%,transparent 98%)}
+/* v6: volta o ARCO com a foto ORIGINAL (sem recorte), como o senhor pediu */
+.vitrine figure{position:relative;z-index:3;margin:0;width:min(470px,84%);aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;background:#1a120d;box-shadow:0 60px 110px -40px rgba(0,0,0,.85),0 0 0 1px rgba(236,214,166,.14)}
+.vitrine figure::after{content:"";position:absolute;z-index:4;inset:12px;border:1px solid rgba(236,214,166,.4);border-radius:999px 999px 4px 4px;pointer-events:none}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
 .vitrine img.ativa{opacity:1;transform:none}
 .vitrine .leg{position:relative;z-index:3;margin:18px 0 0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--areia)}
 
@@ -412,7 +418,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   .diptico{grid-template-columns:1fr}
   .diptico figure{height:118vw}
   .diptico::after{display:none}
-  .diptico figure:first-child{order:1}.diptico .frase{order:2}.diptico figure:last-child{order:3}
+  .diptico figure:first-child{order:1}.diptico .frase{order:2}.diptico figure:nth-of-type(2){order:3}
   .diptico .frase{position:relative;left:auto;top:auto;transform:none;width:auto;padding:56px var(--rand)}
   .diptico .frase p{font-size:46px;text-shadow:none}
   .numeros{grid-template-columns:1fr}
@@ -430,13 +436,23 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   .kit-precos{grid-template-columns:1fr}
   .rotina li{flex-direction:column;gap:2px}
   .rotina li span{text-align:left}
-  .leque{height:250px;margin:26px auto 0;max-width:340px}
-  .mecha{--w:32px;height:200px;box-sizing:content-box;border:4px solid transparent;border-top-width:0;background-clip:padding-box;margin-left:calc(var(--w) / -2 - 4px)}
-  .tom-atual{text-align:center;min-height:0;margin-top:14px}
-  .vitrine{min-height:0;padding:28px 0 10px}
-  .palavra-tom{font-size:min(26vw,calc(140vw / var(--n,6)))}
-  .vitrine figure{width:88%}
-  .vitrine .estudio{width:130vw}
+  /* celular: foto logo acima do leque, para escolher a mecha e ver a foto ao mesmo tempo */
+  .cartela .grade{gap:0}
+  .cartela .grade>div:first-child{display:contents}
+  .cartela h2{order:1}
+  .cartela .intro{order:2;margin-bottom:6px}
+  .cartela .vitrine{order:3}
+  .cartela .leque{order:4}
+  .cartela .tom-atual{order:5}
+  .leque{height:200px;margin:8px auto 0;max-width:320px}
+  .mecha{--w:30px;height:160px;box-sizing:content-box;border:4px solid transparent;border-top-width:0;background-clip:padding-box;margin-left:calc(var(--w) / -2 - 4px)}
+  .mecha[aria-selected="true"]{transform:rotate(var(--r)) translateY(18px)}
+  .tom-atual{text-align:center;min-height:0;margin-top:2px}
+  .tom-atual b{font-size:34px}
+  .vitrine{min-height:0;padding:18px 0 0}
+  .palavra-tom{font-size:min(24vw,calc(130vw / var(--n,6)))}
+  .vitrine figure{width:min(64vw,300px)}
+  .vitrine .leg{margin-top:12px;font-size:14px;letter-spacing:.12em;text-align:center}
   .galeria .g-titulo{top:56px}
   .galeria .g-pe{display:none}
   .salao .fotos{grid-template-columns:1fr 1fr}
@@ -472,7 +488,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <p class="k-gigante ouro" id="ouro" data-ajusta=".95">Balayage</p>
     </div>
     <div class="contraluz" data-prof="-.2" aria-hidden="true"></div>
-    <figure class="leonan" data-prof=".22"><img src="img5/h-leonan.webp" alt="Leonan Bastos sentado num banco de madeira, de fato camel e camisola de gola alta" width="837" height="1104" fetchpriority="high"></figure>
+    <figure class="leonan" data-prof=".22"><img src="img7/h-leonan.webp" alt="Leonan Bastos sentado num banco de madeira, de fato camel e camisola de gola alta" width="837" height="1104" fetchpriority="high"></figure>
     <div class="veu" aria-hidden="true"></div>
     <div class="texto">
       <p class="olho" data-entra>International Balayage Artist</p>
@@ -512,8 +528,8 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   </section>
 
   <section class="diptico" aria-label="Dois trabalhos vistos de perto">
-    <figure><img src="img5/d-cereja.webp" alt="Cabelo comprido em tom cereja, com ondas largas, visto de costas" width="1080" height="1350" loading="lazy"><figcaption>Cereja</figcaption></figure>
-    <figure><img src="img5/d-platinado.webp" alt="Loiro platinado comprido, com ondas, visto de costas" width="1080" height="1350" loading="lazy"><figcaption>Platinado</figcaption></figure>
+    <figure><img src="img7/d-cereja.webp" alt="Cabelo escuro com reflexos cereja e ondas largas, visto de costas" width="768" height="960" loading="lazy"><figcaption>Cereja</figcaption></figure>
+    <figure><img src="img7/d-platinado.webp" alt="Loiro platinado acinzentado com ondas, visto de costas" width="736" height="920" loading="lazy"><figcaption>Platinado</figcaption></figure>
     <div class="frase"><p class="olho">Visto de perto</p><p data-texto>Cada mecha, pensada para a luz.</p></div>
   </section>
 
@@ -531,7 +547,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <div class="vitrine">
         <div class="estudio" aria-hidden="true"></div>
         <p class="palavra-tom" aria-hidden="true">Cobre</p>
-        <figure><img class="ativa" src="img5/c-cobre.webp" alt="Cliente com ruivo acobreado, comprido e em camadas" width="940" height="1400" loading="lazy"><img src="img5/c-ruivo.webp" alt="Cliente com caracóis ruivos, com volume e definição" width="940" height="1254" loading="lazy"><img src="img5/c-caramelo.webp" alt="Cliente com balayage de luzes caramelo e ondas suaves" width="940" height="996" loading="lazy"><img src="img5/c-mel.webp" alt="Cliente com loiro mel iluminado e ondas largas" width="940" height="1058" loading="lazy"><img src="img5/c-dourado.webp" alt="Cliente com balayage dourado, comprido e em camadas" width="940" height="1672" loading="lazy"><img src="img5/c-chocolate.webp" alt="Cliente com castanho chocolate, comprido e em camadas" width="940" height="940" loading="lazy"><img src="img5/c-noite.webp" alt="Cliente com preto profundo, comprido e em camadas" width="940" height="1218" loading="lazy"></figure>
+        <figure><img class="ativa" src="img7/c-cobre.webp" alt="Cliente com ruivo acobreado, comprido e em camadas" width="1000" height="1250" loading="lazy"><img src="img7/c-ruivo.webp" alt="Cliente com caracóis ruivos, com volume e definição" width="1000" height="1250" loading="lazy"><img src="img7/c-caramelo.webp" alt="Cliente com balayage de luzes caramelo e ondas suaves" width="915" height="1143" loading="lazy"><img src="img7/c-mel.webp" alt="Cliente com loiro mel iluminado e ondas largas" width="972" height="1215" loading="lazy"><img src="img7/c-dourado.webp" alt="Cliente com balayage dourado, comprido e em camadas" width="1000" height="1250" loading="lazy"><img src="img7/c-chocolate.webp" alt="Cliente com castanho chocolate, comprido e em camadas" width="864" height="1080" loading="lazy"><img src="img7/c-noite.webp" alt="Cliente com preto profundo, comprido e em camadas" width="1000" height="1250" loading="lazy"></figure>
         <p class="leg">Ruivo acobreado · trabalho de Leonan Bastos</p>
       </div>
     </div>
@@ -562,7 +578,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   <section class="galeria" id="portfolio" data-galeria="esfera" data-tela="2" data-fechar="Fechar" aria-label="Portfólio de Leonan Bastos: trinta e nove trabalhos numa esfera que se gira">
     <div class="g-titulo"><p class="olho">04 / 09 · Portfólio</p><h2 data-texto>Trinta e nove trabalhos, uma esfera.</h2></div>
     <p class="g-dica">Arraste para girar · toque para abrir</p>
-    <p class="g-pe"><b>Trabalhos reais</b>Fotografias de clientes publicadas por Leonan Bastos no site e no Instagram.</p>
+    <p class="g-pe"><b>Trabalhos reais</b></p>
     <figure><img src="img5/g-01.webp" alt="Cliente com loiro iluminado e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Loiro com ondas</figcaption></figure>
     <figure><img src="img5/g-02.webp" alt="Cliente com caracóis ruivos e volume" width="800" height="1000" loading="lazy"><figcaption>Caracóis ruivos</figcaption></figure>
     <figure><img src="img5/g-03.webp" alt="Cliente com cabelo escuro, liso e comprido" width="800" height="1000" loading="lazy"><figcaption>Liso comprido</figcaption></figure>
@@ -639,19 +655,19 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <p class="gigante" aria-hidden="true"><span data-l="color">Color Care</span><span data-l="nutri">Nutrition</span></p>
       <div class="linha" id="linha-color" role="tabpanel" aria-labelledby="aba-color" data-l="color">
         <ul class="frascos">
-          <li class="frasco" data-frasco="color-shampoo"><figure data-alt="Shampoo Color Care"></figure><div class="info"><h3>Shampoo Color Care</h3><p>Limpeza suave que preserva a cor e mantém o brilho.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="color-mask"><figure data-alt="Máscara Color Care"></figure><div class="info"><h3>Máscara Color Care</h3><p>Tratamento intensivo que devolve maciez e vida aos fios com química.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="heat-protector"><figure data-alt="Heat Protector"></figure><div class="info"><h3>Heat Protector</h3><p>Proteção térmica contra o secador e a prancha, para fios saudáveis.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Heat%20Protector" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="color-serum"><figure data-alt="Sérum Color Care"></figure><div class="info"><h3>Sérum Color Care</h3><p>Controla o frizz, sela as pontas e deixa o cabelo sedoso.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-shampoo"><figure class="real"><img src="img7/pr-color-shampoo.webp" alt="Frasco de Shampoo Color Care Leonan Bastos" width="448" height="883" loading="lazy"></figure><div class="info"><h3>Shampoo Color Care</h3><p>Limpeza suave que preserva a cor e mantém o brilho.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-mask"><figure class="real"><img src="img7/pr-color-mask.webp" alt="Frasco de Máscara Color Care Leonan Bastos" width="465" height="965" loading="lazy"></figure><div class="info"><h3>Máscara Color Care</h3><p>Tratamento intensivo que devolve maciez e vida aos fios com química.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="heat-protector"><figure class="real"><img src="img7/pr-heat-protector.webp" alt="Frasco de Heat Protector Leonan Bastos" width="377" height="940" loading="lazy"></figure><div class="info"><h3>Heat Protector</h3><p>Proteção térmica contra o secador e a prancha, para fios saudáveis.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Heat%20Protector" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-serum"><figure class="real"><img src="img7/pr-color-serum.webp" alt="Frasco de Sérum Color Care Leonan Bastos" width="377" height="886" loading="lazy"></figure><div class="info"><h3>Sérum Color Care</h3><p>Controla o frizz, sela as pontas e deixa o cabelo sedoso.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
         </ul>
         <p class="linha-txt"><b>Color Care</b><span>Para cabelos coloridos: protege, nutre e prolonga a vivacidade da cor.</span></p>
       </div>
       <div class="linha" id="linha-nutri" role="tabpanel" aria-labelledby="aba-nutri" data-l="nutri" hidden>
         <ul class="frascos">
-          <li class="frasco" data-frasco="nutri-shampoo"><figure data-alt="Shampoo Nutrition"></figure><div class="info"><h3>Shampoo Nutrition</h3><p>Limpeza equilibrada, com aloé vera, que prepara o cabelo para o tratamento.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="nutri-mask"><figure data-alt="Máscara Nutrition"></figure><div class="info"><h3>Máscara Nutrition</h3><p>Nutrição profunda e reparação intensiva da fibra capilar.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="nutri-leavein"><figure data-alt="Leave-in Nutrition"></figure><div class="info"><h3>Leave-in Nutrition</h3><p>Cuidado diário sem enxaguar: hidrata, desembaraça e protege.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Leave-in%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco" data-frasco="nutri-serum"><figure data-alt="Sérum Nutrition"></figure><div class="info"><h3>Sérum Nutrition</h3><p>Brilho instantâneo e toque sedoso; reduz as pontas duplas.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-shampoo"><figure class="real"><img src="img7/pr-nutrition-shampoo.webp" alt="Frasco de Shampoo Nutrition Leonan Bastos" width="490" height="907" loading="lazy"></figure><div class="info"><h3>Shampoo Nutrition</h3><p>Limpeza equilibrada, com aloé vera, que prepara o cabelo para o tratamento.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-mask"><figure class="real"><img src="img7/pr-nutrition-mask.webp" alt="Frasco de Máscara Nutrition Leonan Bastos" width="377" height="723" loading="lazy"></figure><div class="info"><h3>Máscara Nutrition</h3><p>Nutrição profunda e reparação intensiva da fibra capilar.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-leavein"><figure class="real"><img src="img7/pr-nutrition-leavein.webp" alt="Frasco de Leave-in Nutrition Leonan Bastos" width="389" height="834" loading="lazy"></figure><div class="info"><h3>Leave-in Nutrition</h3><p>Cuidado diário sem enxaguar: hidrata, desembaraça e protege.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Leave-in%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-serum"><figure class="real"><img src="img7/pr-nutrition-serum.webp" alt="Frasco de Sérum Nutrition Leonan Bastos" width="319" height="754" loading="lazy"></figure><div class="info"><h3>Sérum Nutrition</h3><p>Brilho instantâneo e toque sedoso; reduz as pontas duplas.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
         </ul>
         <p class="linha-txt"><b>Nutrition</b><span>Para cabelos secos e maltratados: restaura a fibra e devolve brilho e maciez.</span></p>
       </div>
@@ -675,7 +691,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <figure><img src="img4/pr-kit3.webp" alt="Quatro produtos da linha Leonan Bastos sobre mármore" width="1200" height="896" loading="lazy"><figcaption>A linha em casa</figcaption></figure>
       <figure><img src="img4/pr-kit4.webp" alt="Três produtos Leonan Bastos sobre mármore" width="1200" height="896" loading="lazy"><figcaption>Cuidado diário</figcaption></figure>
     </div>
-    <p class="nota-prod">Produtos e preços tal como aparecem hoje no site de Leonan Bastos; volumes tal como estão escritos no rótulo de cada frasco. Frascos em 3D desenhados a partir das fotografias dos produtos. Na dúvida sobre qual escolher, <a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20que%20produto%20me%20recomenda%20para%20o%20meu%20cabelo%3F" target="_blank" rel="noopener">fale com o Leonan</a> e receba uma recomendação para o seu tipo de cabelo.</p>
+    <p class="nota-prod">Produtos e preços tal como aparecem hoje no site de Leonan Bastos; volumes tal como estão escritos no rótulo de cada frasco. Na dúvida sobre qual escolher, <a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20que%20produto%20me%20recomenda%20para%20o%20meu%20cabelo%3F" target="_blank" rel="noopener">fale com o Leonan</a> e receba uma recomendação para o seu tipo de cabelo.</p>
   </section>
 
   <section class="sobre" id="sobre">
@@ -761,7 +777,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
 <script src="kit/lenis-1.3.15.min.js"></script>
 <script src="kit/three-0.181.2.min.js"></script>
 <script src="kit/kit.js"></script>
-<script src="frascos.js"></script>
+
 <script>
 KIT.iniciar();
 (function () {
