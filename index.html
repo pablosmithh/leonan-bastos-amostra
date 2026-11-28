@@ -61,13 +61,10 @@ h2{font-size:clamp(40px,5.4vw,86px);line-height:.98;letter-spacing:-.012em}
 .palavra .k-gigante{margin:0;font-family:var(--serif);font-weight:600;text-transform:uppercase;line-height:.8;letter-spacing:.015em;text-align:center;user-select:none}
 .palavra .base{background:linear-gradient(180deg,#dcc8a6 0%,#a07e57 50%,#4a3221 100%);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.86}
 .palavra .ouro{position:absolute;inset:0 2.2vw;background:linear-gradient(100deg,#fff6df 0%,#f0cf86 30%,#fff1cf 52%,#d9a85a 76%,#fff3d8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:brightness(1.12) drop-shadow(0 0 18px rgba(255,214,150,.6));-webkit-mask-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2));mask-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.2))}
-.arco{position:absolute;z-index:3;left:61%;bottom:-3vh;height:min(79vh,800px);aspect-ratio:.72;margin:0;transform:translateX(-50%);pointer-events:none}
-.arco::before{content:"";position:absolute;inset:-15px;border:1px solid rgba(214,176,112,.6);border-radius:999px 999px 10px 10px}
-.arco::after{content:"";position:absolute;inset:-34px;border:1px solid rgba(214,176,112,.18);border-radius:999px 999px 10px 10px}
-.arco img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;border-radius:999px 999px 6px 6px;box-shadow:0 50px 110px -30px rgba(0,0,0,.8),0 0 120px -20px rgba(222,166,98,.35)}
-.bokeh{position:absolute;z-index:5;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,206,140,.55),rgba(255,180,100,.12) 55%,transparent 70%)}
-.bokeh.um{width:26vw;height:26vw;left:-8vw;bottom:-9vw}
-.bokeh.dois{width:12vw;height:12vw;right:3vw;top:16vh;opacity:.6}
+/* o Leonan recortado (sem arco): luz de recorte atrás dele, sombra que o descola do fundo */
+.contraluz{position:absolute;z-index:1;left:61%;bottom:-10vh;width:min(62vw,900px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(236,190,120,.34),rgba(200,140,80,.12) 55%,transparent 100%)}
+.leonan{position:absolute;z-index:3;left:61%;bottom:0;height:min(88vh,920px);aspect-ratio:837/1104;margin:0;transform:translateX(-50%);pointer-events:none}
+.leonan img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(-18px 26px 34px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(0,0,0,.3));-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent 100%),linear-gradient(90deg,#000 72%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 86%,transparent 100%),linear-gradient(90deg,#000 72%,transparent 97%);mask-composite:intersect}
 .hero .texto{position:absolute;z-index:6;left:var(--rand);bottom:clamp(28px,6vh,60px);max-width:min(440px,86vw)}
 .hero h1{font-size:clamp(44px,4.6vw,74px);line-height:.95;letter-spacing:-.01em;margin:0 0 16px}
 .hero .texto p{color:#d7c9b5;margin:0 0 24px;font-size:17px}
@@ -172,9 +169,18 @@ h2{font-size:clamp(40px,5.4vw,86px);line-height:.98;letter-spacing:-.012em}
 .frascos{list-style:none;margin:0 auto;padding:8.8vw var(--rand) 0;max-width:1400px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
 .frasco{display:flex;flex-direction:column;background:rgba(255,255,255,.62);border-radius:6px;overflow:hidden;box-shadow:0 34px 70px -40px rgba(40,12,8,.55);transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
 .frasco:hover{transform:translateY(-8px);box-shadow:0 44px 80px -40px rgba(40,12,8,.6)}
-.frasco figure{margin:0;aspect-ratio:3/4;overflow:hidden;background:#f1efec}
+.frasco figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;background:#f1efec}
 .frasco img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .frasco:hover img{transform:scale(1.045)}
+/* frasco 3D: estúdio limpo (sem mármore), o frasco gira com o rato/dedo; sem WebGL fica a fotografia */
+.frasco figure.f3d{background:radial-gradient(120% 78% at 50% 30%,#ffffff 0%,#f5f1ec 48%,#e8e0d6 100%)}
+.frasco figure:not(.f3d){display:grid;place-items:center;background:radial-gradient(120% 78% at 50% 30%,#ffffff 0%,#f5f1ec 48%,#e8e0d6 100%)}
+.frasco figure:not(.f3d)::after{content:"LB";font:500 72px/1 var(--serif);letter-spacing:-.05em;color:#b88a42}
+.f3d-tela{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-4px}
+.f3d-tela:active{cursor:grabbing}
+.f3d-dica{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:500 14px/1 var(--sans);letter-spacing:.06em;color:#7d6b58;pointer-events:none;transition:opacity .5s}
+.f3d-dica::before{content:"↻ "}
+.f3d-mexeu .f3d-dica{opacity:0}
 .frasco .info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
 .frasco h3{font:500 clamp(24px,2vw,30px)/1.05 var(--serif)}
 .frasco p{margin:0;font-size:15px;line-height:1.45;opacity:.8}
@@ -210,8 +216,10 @@ h2{font-size:clamp(40px,5.4vw,86px);line-height:.98;letter-spacing:-.012em}
 .sobre .grade{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(36px,7vw,120px);align-items:center}
 .mono{position:relative;display:grid;place-items:center;aspect-ratio:3/4;border:1px solid rgba(200,162,101,.35);border-radius:999px 999px 8px 8px;background:radial-gradient(70% 60% at 50% 40%,rgba(200,162,101,.16),transparent 70%)}
 .mono::before{content:"";position:absolute;inset:16px;border:1px solid rgba(200,162,101,.18);border-radius:999px 999px 6px 6px}
-.mono .lb{font:500 clamp(140px,17vw,260px)/1 var(--serif);letter-spacing:-.06em;background:linear-gradient(160deg,#f5e3bb 0%,#c8a265 50%,#7d5c31 100%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:-6%}
-.mono small{position:absolute;bottom:9%;left:0;right:0;text-align:center;font:500 14px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--areia)}
+.mono{overflow:hidden}
+.mono .lb{position:absolute;left:0;right:0;top:9%;text-align:center;font:500 clamp(170px,21vw,320px)/1 var(--serif);letter-spacing:-.06em;background:linear-gradient(160deg,#f5e3bb 0%,#c8a265 50%,#7d5c31 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono img{position:absolute;z-index:2;left:50%;bottom:0;width:104%;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.6) 100%);mask-image:linear-gradient(180deg,#000 82%,rgba(0,0,0,.6) 100%)}
+.mono-leg{margin:16px 0 0;text-align:center;font:500 14px/1.4 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--areia)}
 .sobre h2{margin-bottom:28px}
 .sobre p{color:#d6c8b4;margin:0 0 18px;max-width:52ch}
 .sobre .lema{font:500 clamp(26px,2.4vw,36px)/1.15 var(--serif);color:var(--ouroc);margin:32px 0;padding-left:22px;border-left:1px solid var(--ouro)}
@@ -296,11 +304,14 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
 .tom-atual b{font:500 clamp(40px,3.6vw,56px)/1 var(--serif);color:var(--creme)}
 .tom-atual span{color:#cdbfac}
 .vitrine{position:relative;display:grid;place-items:center;min-height:min(84vh,780px)}
-.palavra-tom{position:absolute;left:auto;right:-2%;top:50%;transform:translateY(-50%);margin:0;text-align:right;font:600 min(14vw,calc(84vw / var(--n,6)))/.8 var(--serif);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;color:var(--claro);opacity:.5;pointer-events:none;user-select:none;z-index:0}
+/* sem arco: a cliente recortada à frente da palavra; atrás dela, uma luz de estúdio NO TOM do fundo original da foto (medido), para o cabelo fino assentar sem halo */
+@property --luz{syntax:"<color>";inherits:true;initial-value:#9ba7b6}
+.cartela{--luz:#9ba7b6;transition:--tom 1s var(--ease),--claro 1s var(--ease),--luz 1s var(--ease)}
+.vitrine .estudio{position:absolute;z-index:1;left:50%;top:47%;width:min(680px,124%);aspect-ratio:1/1.12;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,var(--luz) 0%,var(--luz) 52%,color-mix(in srgb,var(--luz) 45%,transparent) 76%,transparent 100%)}
+.palavra-tom{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);margin:0;text-align:center;font:600 min(14vw,calc(84vw / var(--n,6)))/.8 var(--serif);text-transform:uppercase;letter-spacing:.01em;white-space:nowrap;color:var(--claro);opacity:.82;pointer-events:none;user-select:none;z-index:2}
 .cartela .grade>div:first-child{position:relative;z-index:3}
-.vitrine figure{position:relative;z-index:2;margin:0;background:#1a120d;width:min(470px,84%);aspect-ratio:4/5;border-radius:999px 999px 8px 8px;overflow:hidden;box-shadow:0 60px 110px -40px rgba(0,0,0,.85),0 0 0 1px rgba(236,214,166,.14)}
-.vitrine figure::after{content:"";position:absolute;inset:12px;border:1px solid rgba(236,214,166,.4);border-radius:999px 999px 4px 4px;pointer-events:none}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+.vitrine figure{position:relative;z-index:3;margin:0;width:min(500px,90%);aspect-ratio:4/5}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;opacity:0;transform:translateY(18px) scale(1.02);transition:opacity .9s var(--ease),transform 1.4s var(--ease);-webkit-mask-image:linear-gradient(180deg,#000 74%,transparent 98%);mask-image:linear-gradient(180deg,#000 74%,transparent 98%)}
 .vitrine img.ativa{opacity:1;transform:none}
 .vitrine .leg{position:relative;z-index:3;margin:18px 0 0;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:var(--areia)}
 
@@ -371,6 +382,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   .indice.foco>li{opacity:1}
   .sobre .grade,.marcacao .grade,.atelier .grade,.kits{grid-template-columns:1fr}
   .mono{max-width:420px;width:100%;margin:0 auto}
+  .mono .lb{font-size:min(44vw,200px)}
   .mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}
   .produtos .cab{grid-template-columns:1fr}
   .cartela .grade,.salao .grade{grid-template-columns:1fr}
@@ -386,11 +398,9 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   .topo .botao{display:none}
   .palavra{top:12svh;padding:0 4vw}
   .palavra .ouro{inset:0 4vw}
-  .arco{left:50%;bottom:auto;top:19svh;height:50svh}
-  .arco::after{display:none}
-  .arco::before{inset:-9px}
-  .bokeh.um{width:60vw;height:60vw;left:-26vw;bottom:-22vw}
-  .bokeh.dois{display:none}
+  .leonan{left:50%;bottom:auto;top:13svh;height:60svh}
+  .leonan img{-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%),linear-gradient(90deg,#000 72%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 70%,transparent 100%),linear-gradient(90deg,#000 72%,transparent 97%);mask-composite:intersect}
+  .contraluz{left:50%;bottom:auto;top:12svh;width:120vw}
   .hero .veu{background:linear-gradient(180deg,rgba(16,11,8,.55) 0%,transparent 16%,transparent 50%,rgba(16,11,8,.96) 72%,#100b08 100%)}
   .hero .texto{bottom:calc(84px + env(safe-area-inset-bottom));right:var(--rand)}
   .hero .acoes{display:none}
@@ -421,11 +431,12 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   .rotina li{flex-direction:column;gap:2px}
   .rotina li span{text-align:left}
   .leque{height:250px;margin:26px auto 0;max-width:340px}
-  .mecha{--w:32px;height:200px}
+  .mecha{--w:32px;height:200px;box-sizing:content-box;border:4px solid transparent;border-top-width:0;background-clip:padding-box;margin-left:calc(var(--w) / -2 - 4px)}
   .tom-atual{text-align:center;min-height:0;margin-top:14px}
   .vitrine{min-height:0;padding:28px 0 10px}
-  .palavra-tom{font-size:min(26vw,calc(140vw / var(--n,6)));right:auto;left:50%;transform:translate(-50%,-50%);text-align:center}
-  .vitrine figure{width:84%}
+  .palavra-tom{font-size:min(26vw,calc(140vw / var(--n,6)))}
+  .vitrine figure{width:88%}
+  .vitrine .estudio{width:130vw}
   .galeria .g-titulo{top:56px}
   .galeria .g-pe{display:none}
   .salao .fotos{grid-template-columns:1fr 1fr}
@@ -460,10 +471,8 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <p class="k-gigante base" data-ajusta=".95">Balayage</p>
       <p class="k-gigante ouro" id="ouro" data-ajusta=".95">Balayage</p>
     </div>
-    <figure class="arco" data-prof=".16"><img src="img4/h-retrato.webp" alt="Leonan Bastos sentado num banco de madeira, de fato bege e camisola de gola alta, à luz da janela" width="837" height="1104" fetchpriority="high"></figure>
-    <span class="bokeh um" data-prof="1" data-desfoque="14" aria-hidden="true"></span>
-    <span class="bokeh dois" data-prof="1" data-desfoque="10" aria-hidden="true"></span>
-    <canvas data-poeira="poeira" data-quantas="56" data-cor="255,214,160"></canvas>
+    <div class="contraluz" data-prof="-.2" aria-hidden="true"></div>
+    <figure class="leonan" data-prof=".22"><img src="img5/h-leonan.webp" alt="Leonan Bastos sentado num banco de madeira, de fato camel e camisola de gola alta" width="837" height="1104" fetchpriority="high"></figure>
     <div class="veu" aria-hidden="true"></div>
     <div class="texto">
       <p class="olho" data-entra>International Balayage Artist</p>
@@ -503,8 +512,8 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   </section>
 
   <section class="diptico" aria-label="Dois trabalhos vistos de perto">
-    <figure><img src="img4/d-caracois.webp" alt="Cliente com caracóis ruivos, volumosos e definidos" width="1500" height="1875" loading="lazy"><figcaption>Caracóis ruivos</figcaption></figure>
-    <figure><img src="img4/d-cobre.webp" alt="Cabelo comprido ruivo acobreado, em camadas, visto de perto" width="1500" height="1875" loading="lazy"><figcaption>Ruivo acobreado</figcaption></figure>
+    <figure><img src="img5/d-cereja.webp" alt="Cabelo comprido em tom cereja, com ondas largas, visto de costas" width="1080" height="1350" loading="lazy"><figcaption>Cereja</figcaption></figure>
+    <figure><img src="img5/d-platinado.webp" alt="Loiro platinado comprido, com ondas, visto de costas" width="1080" height="1350" loading="lazy"><figcaption>Platinado</figcaption></figure>
     <div class="frase"><p class="olho">Visto de perto</p><p data-texto>Cada mecha, pensada para a luz.</p></div>
   </section>
 
@@ -516,12 +525,13 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
         <p class="olho">02 / 09 · Cartela de cor</p>
         <h2 data-texto>Escolha um tom. Veja-o num cabelo real.</h2>
         <p class="intro">Sete tons, do cobre ao preto-noite, inspirados em trabalhos do Leonan. Passe o rato ou toque numa mecha.</p>
-        <div class="leque" role="tablist" aria-label="Tons de cabelo"><span class="anel" aria-hidden="true"></span><button type="button" class="mecha" role="tab" aria-selected="true" tabindex="0" aria-label="Cobre" style="--r:-36deg;--c1:#c47a45;--c2:#9a5530;--c3:#5e2f1a;z-index:7" data-nome="Cobre" data-tom="#9a5530" data-claro="#c47a45" data-desc="Ruivo acobreado, comprido e em camadas." data-leg="Ruivo acobreado · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Ruivo" style="--r:-24deg;--c1:#d68a4a;--c2:#a9542a;--c3:#6a2e17;z-index:8" data-nome="Ruivo" data-tom="#a9542a" data-claro="#d68a4a" data-desc="Caracóis ruivos, com volume e definição." data-leg="Caracóis ruivos · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Caramelo" style="--r:-12deg;--c1:#c08a55;--c2:#7d5233;--c3:#3f2a1c;z-index:9" data-nome="Caramelo" data-tom="#7d5233" data-claro="#c08a55" data-desc="Balayage moreno com luzes de caramelo." data-leg="Balayage moreno · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Mel" style="--r:0deg;--c1:#e0c08c;--c2:#b8955f;--c3:#7a5e3c;z-index:10" data-nome="Mel" data-tom="#b8955f" data-claro="#e0c08c" data-desc="Loiro mel, iluminado, com ondas largas." data-leg="Loiro com ondas · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Dourado" style="--r:12deg;--c1:#f5d690;--c2:#d9b06a;--c3:#9c7740;z-index:9" data-nome="Dourado" data-tom="#d9b06a" data-claro="#f5d690" data-desc="Loiro dourado, liso e comprido." data-leg="Loiro dourado · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Chocolate" style="--r:24deg;--c1:#7a5442;--c2:#3f2a20;--c3:#1d1411;z-index:8" data-nome="Chocolate" data-tom="#3f2a20" data-claro="#7a5442" data-desc="Castanho escuro em camadas, com franja cortina." data-leg="Franja cortina · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Noite" style="--r:36deg;--c1:#4d474a;--c2:#1f1b1d;--c3:#0c0b0c;z-index:7" data-nome="Noite" data-tom="#1f1b1d" data-claro="#4d474a" data-desc="Preto profundo, liso e com brilho de espelho." data-leg="Liso espelhado · trabalho de Leonan Bastos"></button></div>
+        <div class="leque" role="tablist" aria-label="Tons de cabelo"><span class="anel" aria-hidden="true"></span><button type="button" class="mecha" role="tab" aria-selected="true" tabindex="0" aria-label="Cobre" style="--r:-36deg;--c1:#c47a45;--c2:#9a5530;--c3:#5e2f1a;z-index:7" data-nome="Cobre" data-tom="#9a5530" data-claro="#c47a45" data-luz="#9ba7b6" data-desc="Ruivo acobreado, comprido e em camadas." data-leg="Ruivo acobreado · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Ruivo" style="--r:-24deg;--c1:#d68a4a;--c2:#a9542a;--c3:#6a2e17;z-index:8" data-nome="Ruivo" data-tom="#a9542a" data-claro="#d68a4a" data-luz="#878e8b" data-desc="Caracóis ruivos, com volume e definição." data-leg="Caracóis ruivos · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Caramelo" style="--r:-12deg;--c1:#c08a55;--c2:#7d5233;--c3:#3f2a1c;z-index:9" data-nome="Caramelo" data-tom="#7d5233" data-claro="#c08a55" data-luz="#8693a3" data-desc="Balayage com luzes de caramelo e ondas suaves." data-leg="Balayage caramelo · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Mel" style="--r:0deg;--c1:#e0c08c;--c2:#b8955f;--c3:#7a5e3c;z-index:10" data-nome="Mel" data-tom="#b8955f" data-claro="#e0c08c" data-luz="#3f3f39" data-desc="Loiro mel, iluminado, com ondas largas." data-leg="Loiro mel · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Dourado" style="--r:12deg;--c1:#f5d690;--c2:#d9b06a;--c3:#9c7740;z-index:9" data-nome="Dourado" data-tom="#d9b06a" data-claro="#f5d690" data-luz="#b6c1d4" data-desc="Balayage dourado, comprido e em camadas." data-leg="Balayage dourado · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Chocolate" style="--r:24deg;--c1:#7a5442;--c2:#3f2a20;--c3:#1d1411;z-index:8" data-nome="Chocolate" data-tom="#3f2a20" data-claro="#7a5442" data-luz="#8a7466" data-desc="Castanho chocolate, comprido e em camadas." data-leg="Castanho chocolate · trabalho de Leonan Bastos"></button><button type="button" class="mecha" role="tab" aria-selected="false" tabindex="-1" aria-label="Noite" style="--r:36deg;--c1:#4d474a;--c2:#1f1b1d;--c3:#0c0b0c;z-index:7" data-nome="Noite" data-tom="#1f1b1d" data-claro="#4d474a" data-luz="#777b79" data-desc="Preto profundo, comprido, em camadas e com brilho." data-leg="Preto em camadas · trabalho de Leonan Bastos"></button></div>
         <p class="tom-atual" aria-live="polite"><b>Cobre</b><span>Ruivo acobreado, comprido e em camadas.</span></p>
       </div>
       <div class="vitrine">
+        <div class="estudio" aria-hidden="true"></div>
         <p class="palavra-tom" aria-hidden="true">Cobre</p>
-        <figure><img class="ativa" src="img4/c-cobre.webp" alt="Ruivo acobreado: ruivo acobreado, comprido e em camadas" width="1000" height="1250" loading="lazy"><img src="img4/c-ruivo.webp" alt="Caracóis ruivos: caracóis ruivos, com volume e definição" width="1000" height="1250" loading="lazy"><img src="img4/c-caramelo.webp" alt="Balayage moreno: balayage moreno com luzes de caramelo" width="1000" height="1250" loading="lazy"><img src="img4/c-mel.webp" alt="Loiro com ondas: loiro mel, iluminado, com ondas largas" width="863" height="1079" loading="lazy"><img src="img4/c-dourado.webp" alt="Loiro dourado: loiro dourado, liso e comprido" width="576" height="720" loading="lazy"><img src="img4/c-chocolate.webp" alt="Franja cortina: castanho escuro em camadas, com franja cortina" width="1000" height="1250" loading="lazy"><img src="img4/c-noite.webp" alt="Liso espelhado: preto profundo, liso e com brilho de espelho" width="922" height="1152" loading="lazy"></figure>
+        <figure><img class="ativa" src="img5/c-cobre.webp" alt="Cliente com ruivo acobreado, comprido e em camadas" width="940" height="1400" loading="lazy"><img src="img5/c-ruivo.webp" alt="Cliente com caracóis ruivos, com volume e definição" width="940" height="1254" loading="lazy"><img src="img5/c-caramelo.webp" alt="Cliente com balayage de luzes caramelo e ondas suaves" width="940" height="996" loading="lazy"><img src="img5/c-mel.webp" alt="Cliente com loiro mel iluminado e ondas largas" width="940" height="1058" loading="lazy"><img src="img5/c-dourado.webp" alt="Cliente com balayage dourado, comprido e em camadas" width="940" height="1672" loading="lazy"><img src="img5/c-chocolate.webp" alt="Cliente com castanho chocolate, comprido e em camadas" width="940" height="940" loading="lazy"><img src="img5/c-noite.webp" alt="Cliente com preto profundo, comprido e em camadas" width="940" height="1218" loading="lazy"></figure>
         <p class="leg">Ruivo acobreado · trabalho de Leonan Bastos</p>
       </div>
     </div>
@@ -530,10 +540,10 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
   <section class="especialidades" id="especialidades">
     <div class="grade">
       <div class="quadro" id="quadro">
-        <img class="ativa" src="img4/e-balayage.webp" alt="Cabelo comprido castanho com balayage em tons de caramelo, visto de costas" width="1075" height="1433" loading="lazy">
-        <img src="img4/e-butterfly.webp" alt="Cliente com corte em camadas longas e loiro suave" width="1080" height="1440" loading="lazy">
-        <img src="img4/e-tratamento.webp" alt="Cabelo escuro e comprido com ondas largas e brilho, visto de costas" width="1080" height="1440" loading="lazy">
-        <img src="img4/e-visagismo.webp" alt="Cliente com caracóis curtos e definidos, corte à medida do rosto" width="1080" height="1440" loading="lazy">
+        <img class="ativa" src="img5/e-balayage.webp" alt="Cliente com balayage loiro e ondas, vista de perfil" width="1080" height="1440" loading="lazy">
+        <img src="img5/e-butterfly.webp" alt="Cliente com cabelo castanho comprido em camadas" width="1080" height="1440" loading="lazy">
+        <img src="img5/e-tratamento.webp" alt="Cabelo preto, liso e muito comprido, com brilho, visto de costas" width="864" height="1152" loading="lazy">
+        <img src="img5/e-visagismo.webp" alt="Cliente com caracóis curtos e definidos, corte à medida do rosto" width="1080" height="1440" loading="lazy">
         <span class="n" id="quadroN" data-n="01 / 04" aria-hidden="true"></span>
       </div>
       <div>
@@ -549,23 +559,49 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
     </div>
   </section>
 
-  <section class="galeria" id="portfolio" data-galeria="esfera" data-tela="2" data-fechar="Fechar" aria-label="Portfólio de Leonan Bastos: treze trabalhos numa esfera que se gira">
-    <div class="g-titulo"><p class="olho">04 / 09 · Portfólio</p><h2 data-texto>Treze trabalhos, uma esfera.</h2></div>
+  <section class="galeria" id="portfolio" data-galeria="esfera" data-tela="2" data-fechar="Fechar" aria-label="Portfólio de Leonan Bastos: trinta e nove trabalhos numa esfera que se gira">
+    <div class="g-titulo"><p class="olho">04 / 09 · Portfólio</p><h2 data-texto>Trinta e nove trabalhos, uma esfera.</h2></div>
     <p class="g-dica">Arraste para girar · toque para abrir</p>
     <p class="g-pe"><b>Trabalhos reais</b>Fotografias de clientes publicadas por Leonan Bastos no site e no Instagram.</p>
-    <figure><img src="img4/g-01.webp" alt="Cliente com cabelo ruivo acobreado, comprido e em camadas" width="800" height="1000" loading="lazy"><figcaption>Ruivo acobreado</figcaption></figure>
-    <figure><img src="img4/g-02.webp" alt="Cliente com caracóis ruivos e volume" width="800" height="1000" loading="lazy"><figcaption>Caracóis ruivos</figcaption></figure>
-    <figure><img src="img4/g-03.webp" alt="Cliente com bob escuro, natural e com volume" width="800" height="1000" loading="lazy"><figcaption>Bob com volume</figcaption></figure>
-    <figure><img src="img4/g-04.webp" alt="Balayage castanho com luzes de caramelo, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Balayage caramelo</figcaption></figure>
-    <figure><img src="img4/g-05.webp" alt="Cliente sorridente com loiro iluminado e ondas" width="800" height="1000" loading="lazy"><figcaption>Loiro com ondas</figcaption></figure>
-    <figure><img src="img4/g-06.webp" alt="Cabelo preto, liso e muito comprido, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Liso espelhado</figcaption></figure>
-    <figure><img src="img4/g-07.webp" alt="Cliente com balayage moreno e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Balayage moreno</figcaption></figure>
-    <figure><img src="img4/g-08.webp" alt="Cliente com loiro mel em camadas longas" width="800" height="1000" loading="lazy"><figcaption>Loiro em camadas</figcaption></figure>
-    <figure><img src="img4/g-09.webp" alt="Cliente com loiro em camadas, sorridente" width="646" height="808" loading="lazy"><figcaption>Camadas suaves</figcaption></figure>
-    <figure><img src="img4/g-10.webp" alt="Loiro dourado, liso e comprido, visto de costas" width="576" height="720" loading="lazy"><figcaption>Loiro dourado</figcaption></figure>
-    <figure><img src="img4/g-11.webp" alt="Cliente com cabelo escuro em camadas e franja cortina" width="800" height="1000" loading="lazy"><figcaption>Franja cortina</figcaption></figure>
-    <figure><img src="img4/g-12.webp" alt="Cabelo escuro com ondas largas, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Ondas escuras</figcaption></figure>
-    <figure><img src="img4/g-13.webp" alt="Cliente com caracóis curtos e definidos" width="800" height="1000" loading="lazy"><figcaption>Caracóis curtos</figcaption></figure>
+    <figure><img src="img5/g-01.webp" alt="Cliente com loiro iluminado e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Loiro com ondas</figcaption></figure>
+    <figure><img src="img5/g-02.webp" alt="Cliente com caracóis ruivos e volume" width="800" height="1000" loading="lazy"><figcaption>Caracóis ruivos</figcaption></figure>
+    <figure><img src="img5/g-03.webp" alt="Cliente com cabelo escuro, liso e comprido" width="800" height="1000" loading="lazy"><figcaption>Liso comprido</figcaption></figure>
+    <figure><img src="img5/g-04.webp" alt="Cliente com preto profundo, comprido e em camadas" width="800" height="1000" loading="lazy"><figcaption>Preto em camadas</figcaption></figure>
+    <figure><img src="img5/g-05.webp" alt="Cliente com castanho avermelhado, comprido" width="800" height="1000" loading="lazy"><figcaption>Castanho avermelhado</figcaption></figure>
+    <figure><img src="img5/g-06.webp" alt="Cliente com cabelo escuro comprido e ondas" width="800" height="1000" loading="lazy"><figcaption>Ondas escuras</figcaption></figure>
+    <figure><img src="img5/g-07.webp" alt="Cliente com loiro em camadas" width="800" height="1000" loading="lazy"><figcaption>Loiro em camadas</figcaption></figure>
+    <figure><img src="img5/g-08.webp" alt="Cliente com loiro platinado e ondas" width="640" height="800" loading="lazy"><figcaption>Loiro platinado</figcaption></figure>
+    <figure><img src="img5/g-09.webp" alt="Cliente com cabelo preto pelos ombros" width="800" height="1000" loading="lazy"><figcaption>Preto pelos ombros</figcaption></figure>
+    <figure><img src="img5/g-10.webp" alt="Cliente com castanho médio e ondas" width="800" height="1000" loading="lazy"><figcaption>Castanho com ondas</figcaption></figure>
+    <figure><img src="img5/g-11.webp" alt="Cliente com castanho escuro, comprido e liso" width="800" height="1000" loading="lazy"><figcaption>Castanho comprido</figcaption></figure>
+    <figure><img src="img5/g-12.webp" alt="Cliente com balayage loiro e ondas, de perfil" width="800" height="1000" loading="lazy"><figcaption>Balayage loiro</figcaption></figure>
+    <figure><img src="img5/g-13.webp" alt="Cliente com loiro iluminado, comprido" width="800" height="1000" loading="lazy"><figcaption>Loiro iluminado</figcaption></figure>
+    <figure><img src="img5/g-14.webp" alt="Cliente com castanho escuro e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Ondas largas</figcaption></figure>
+    <figure><img src="img5/g-15.webp" alt="Cliente com castanho iluminado e pontas em onda" width="800" height="1000" loading="lazy"><figcaption>Castanho iluminado</figcaption></figure>
+    <figure><img src="img5/g-16.webp" alt="Cliente de óculos com cabelo escuro em camadas e luzes" width="800" height="1000" loading="lazy"><figcaption>Morena com luzes</figcaption></figure>
+    <figure><img src="img5/g-17.webp" alt="Cliente com balayage dourado, comprido e em camadas" width="800" height="1000" loading="lazy"><figcaption>Balayage dourado</figcaption></figure>
+    <figure><img src="img5/g-18.webp" alt="Cliente com balayage de luzes caramelo" width="800" height="1000" loading="lazy"><figcaption>Balayage caramelo</figcaption></figure>
+    <figure><img src="img5/g-19.webp" alt="Cliente com castanho e ondas, sorridente" width="800" height="1000" loading="lazy"><figcaption>Ondas suaves</figcaption></figure>
+    <figure><img src="img5/g-20.webp" alt="Cliente com cabelo castanho e luzes" width="800" height="1000" loading="lazy"><figcaption>Castanho com luzes</figcaption></figure>
+    <figure><img src="img5/g-21.webp" alt="Cliente com cabelo preto e volume" width="800" height="1000" loading="lazy"><figcaption>Preto com volume</figcaption></figure>
+    <figure><img src="img5/g-22.webp" alt="Cliente com castanho escuro em camadas, a sorrir" width="800" height="1000" loading="lazy"><figcaption>Castanho em camadas</figcaption></figure>
+    <figure><img src="img5/g-23.webp" alt="Cliente com ondas douradas" width="800" height="1000" loading="lazy"><figcaption>Ondas douradas</figcaption></figure>
+    <figure><img src="img5/g-24.webp" alt="Cliente com castanho escuro e liso" width="800" height="1000" loading="lazy"><figcaption>Castanho liso</figcaption></figure>
+    <figure><img src="img5/g-25.webp" alt="Cabelo em tom cereja com ondas, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Cereja</figcaption></figure>
+    <figure><img src="img5/g-26.webp" alt="Cliente com loiro e ondas, a sorrir" width="800" height="1000" loading="lazy"><figcaption>Loiro com ondas</figcaption></figure>
+    <figure><img src="img5/g-27.webp" alt="Cliente com loiro mel e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Loiro mel</figcaption></figure>
+    <figure><img src="img5/g-28.webp" alt="Loiro platinado com ondas, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Platinado</figcaption></figure>
+    <figure><img src="img5/g-29.webp" alt="Cliente com cabelo preto, comprido" width="800" height="1000" loading="lazy"><figcaption>Preto comprido</figcaption></figure>
+    <figure><img src="img5/g-30.webp" alt="Loiro em camadas, visto de costas" width="720" height="900" loading="lazy"><figcaption>Camadas loiras</figcaption></figure>
+    <figure><img src="img5/g-31.webp" alt="Cliente com cabelo ruivo acobreado, comprido e em camadas" width="800" height="1000" loading="lazy"><figcaption>Ruivo acobreado</figcaption></figure>
+    <figure><img src="img5/g-32.webp" alt="Cliente sorridente com loiro iluminado e ondas" width="800" height="1000" loading="lazy"><figcaption>Loiro com ondas</figcaption></figure>
+    <figure><img src="img5/g-33.webp" alt="Cliente com bob escuro, natural e com volume" width="800" height="1000" loading="lazy"><figcaption>Bob com volume</figcaption></figure>
+    <figure><img src="img5/g-34.webp" alt="Cliente com caracóis ruivos e volume" width="800" height="1000" loading="lazy"><figcaption>Caracóis ruivos</figcaption></figure>
+    <figure><img src="img5/g-35.webp" alt="Balayage castanho com luzes de caramelo, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Balayage castanho</figcaption></figure>
+    <figure><img src="img5/g-36.webp" alt="Cliente com balayage moreno e ondas largas" width="800" height="1000" loading="lazy"><figcaption>Balayage moreno</figcaption></figure>
+    <figure><img src="img5/g-37.webp" alt="Cliente com cabelo escuro em camadas e volume" width="800" height="1000" loading="lazy"><figcaption>Camadas escuras</figcaption></figure>
+    <figure><img src="img5/g-38.webp" alt="Cabelo escuro com ondas largas, visto de costas" width="800" height="1000" loading="lazy"><figcaption>Ondas escuras</figcaption></figure>
+    <figure><img src="img5/g-39.webp" alt="Cliente com loiro em camadas longas" width="800" height="1000" loading="lazy"><figcaption>Loiro em camadas</figcaption></figure>
   </section>
 
   <section class="salao papel" id="salao">
@@ -603,19 +639,19 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <p class="gigante" aria-hidden="true"><span data-l="color">Color Care</span><span data-l="nutri">Nutrition</span></p>
       <div class="linha" id="linha-color" role="tabpanel" aria-labelledby="aba-color" data-l="color">
         <ul class="frascos">
-          <li class="frasco"><figure><img src="img4/pr-color-shampoo.webp" alt="Frasco de Shampoo Color Care Leonan Bastos, branco com tampa dourada" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Shampoo Color Care</h3><p>Limpeza suave que preserva a cor e mantém o brilho.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-color-mask.webp" alt="Frasco de Máscara Color Care Leonan Bastos com doseador dourado" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Máscara Color Care</h3><p>Tratamento intensivo que devolve maciez e vida aos fios com química.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-heat-protector.webp" alt="Spray Heat Protector Leonan Bastos com tampa transparente" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Heat Protector</h3><p>Proteção térmica contra o secador e a prancha, para fios saudáveis.</p><p class="preco"><span>130 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Heat%20Protector" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-color-serum.webp" alt="Frasco de Sérum Finalizador Color Care Leonan Bastos" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Sérum Color Care</h3><p>Controla o frizz, sela as pontas e deixa o cabelo sedoso.</p><p class="preco"><span>80 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-shampoo"><figure data-alt="Shampoo Color Care"></figure><div class="info"><h3>Shampoo Color Care</h3><p>Limpeza suave que preserva a cor e mantém o brilho.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-mask"><figure data-alt="Máscara Color Care"></figure><div class="info"><h3>Máscara Color Care</h3><p>Tratamento intensivo que devolve maciez e vida aos fios com química.</p><p class="preco"><span>200 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="heat-protector"><figure data-alt="Heat Protector"></figure><div class="info"><h3>Heat Protector</h3><p>Proteção térmica contra o secador e a prancha, para fios saudáveis.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Heat%20Protector" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="color-serum"><figure data-alt="Sérum Color Care"></figure><div class="info"><h3>Sérum Color Care</h3><p>Controla o frizz, sela as pontas e deixa o cabelo sedoso.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Color%20Care" target="_blank" rel="noopener">Encomendar</a></div></li>
         </ul>
         <p class="linha-txt"><b>Color Care</b><span>Para cabelos coloridos: protege, nutre e prolonga a vivacidade da cor.</span></p>
       </div>
       <div class="linha" id="linha-nutri" role="tabpanel" aria-labelledby="aba-nutri" data-l="nutri" hidden>
         <ul class="frascos">
-          <li class="frasco"><figure><img src="img4/pr-nutrition-shampoo.webp" alt="Frasco de Shampoo Nutrition Leonan Bastos com tampa dourada" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Shampoo Nutrition</h3><p>Limpeza equilibrada, com aloé vera, que prepara o cabelo para o tratamento.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-nutrition-mask.webp" alt="Frasco de Máscara Nutrition Leonan Bastos com doseador" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Máscara Nutrition</h3><p>Nutrição profunda e reparação intensiva da fibra capilar.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-nutrition-leavein.webp" alt="Frasco de Leave-in Nutrition Leonan Bastos com doseador preto e dourado" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Leave-in Nutrition</h3><p>Cuidado diário sem enxaguar: hidrata, desembaraça e protege.</p><p class="preco"><span>125 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Leave-in%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
-          <li class="frasco"><figure><img src="img4/pr-nutrition-serum.webp" alt="Frasco de Sérum Nutrition Leonan Bastos" width="672" height="896" loading="lazy"></figure><div class="info"><h3>Sérum Nutrition</h3><p>Brilho instantâneo e toque sedoso; reduz as pontas duplas.</p><p class="preco"><span>80 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-shampoo"><figure data-alt="Shampoo Nutrition"></figure><div class="info"><h3>Shampoo Nutrition</h3><p>Limpeza equilibrada, com aloé vera, que prepara o cabelo para o tratamento.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Shampoo%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-mask"><figure data-alt="Máscara Nutrition"></figure><div class="info"><h3>Máscara Nutrition</h3><p>Nutrição profunda e reparação intensiva da fibra capilar.</p><p class="preco"><span>350 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20a%20M%C3%A1scara%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-leavein"><figure data-alt="Leave-in Nutrition"></figure><div class="info"><h3>Leave-in Nutrition</h3><p>Cuidado diário sem enxaguar: hidrata, desembaraça e protege.</p><p class="preco"><span>300 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20Leave-in%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
+          <li class="frasco" data-frasco="nutri-serum"><figure data-alt="Sérum Nutrition"></figure><div class="info"><h3>Sérum Nutrition</h3><p>Brilho instantâneo e toque sedoso; reduz as pontas duplas.</p><p class="preco"><span>100 ml</span><b>20 €</b></p><a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20gostaria%20de%20encomendar%20o%20S%C3%A9rum%20Nutrition" target="_blank" rel="noopener">Encomendar</a></div></li>
         </ul>
         <p class="linha-txt"><b>Nutrition</b><span>Para cabelos secos e maltratados: restaura a fibra e devolve brilho e maciez.</span></p>
       </div>
@@ -639,12 +675,12 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       <figure><img src="img4/pr-kit3.webp" alt="Quatro produtos da linha Leonan Bastos sobre mármore" width="1200" height="896" loading="lazy"><figcaption>A linha em casa</figcaption></figure>
       <figure><img src="img4/pr-kit4.webp" alt="Três produtos Leonan Bastos sobre mármore" width="1200" height="896" loading="lazy"><figcaption>Cuidado diário</figcaption></figure>
     </div>
-    <p class="nota-prod">Produtos, volumes e preços tal como aparecem hoje no site de Leonan Bastos. Na dúvida sobre qual escolher, <a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20que%20produto%20me%20recomenda%20para%20o%20meu%20cabelo%3F" target="_blank" rel="noopener">fale com o Leonan</a> e receba uma recomendação para o seu tipo de cabelo.</p>
+    <p class="nota-prod">Produtos e preços tal como aparecem hoje no site de Leonan Bastos; volumes tal como estão escritos no rótulo de cada frasco. Frascos em 3D desenhados a partir das fotografias dos produtos. Na dúvida sobre qual escolher, <a href="https://wa.me/351913903468?text=Ol%C3%A1%20Leonan%2C%20que%20produto%20me%20recomenda%20para%20o%20meu%20cabelo%3F" target="_blank" rel="noopener">fale com o Leonan</a> e receba uma recomendação para o seu tipo de cabelo.</p>
   </section>
 
   <section class="sobre" id="sobre">
     <div class="grade">
-      <div class="mono" aria-hidden="true" data-entra><span class="lb">LB</span><small>Hair stylist · Lisboa</small></div>
+      <figure style="margin:0" data-entra><div class="mono"><span class="lb" aria-hidden="true">LB</span><img src="img5/s-leonan.webp" alt="Leonan Bastos a sorrir, de blazer bege e camisa branca, no salão" width="900" height="900" loading="lazy"></div><figcaption class="mono-leg">Hair stylist · Lisboa</figcaption></figure>
       <div>
         <p class="olho">07 / 09 · Sobre</p>
         <h2 data-texto>O cabeleireiro por trás da cor.</h2>
@@ -675,7 +711,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
       </div>
       <a class="botao vazio" href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener">Seguir no Instagram</a>
     </div>
-    <div class="fita" data-entra="filhos"><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: bob escuro com volume"><img src="img4/i-1.webp" alt="Bob escuro com volume" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: cabelo escuro com franja cortina"><img src="img4/i-2.webp" alt="Cabelo escuro com franja cortina" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: loiro em camadas"><img src="img4/i-3.webp" alt="Loiro em camadas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: balayage caramelo de costas"><img src="img4/i-4.webp" alt="Balayage caramelo de costas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: caracóis curtos"><img src="img4/i-5.webp" alt="Caracóis curtos" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: balayage moreno"><img src="img4/i-6.webp" alt="Balayage moreno" width="560" height="560" loading="lazy"></a></div>
+    <div class="fita" data-entra="filhos"><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: loiro com ondas"><img src="img5/i-1.webp" alt="Cliente com loiro e ondas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: loiro iluminado"><img src="img5/i-2.webp" alt="Cliente com loiro iluminado" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: loiro platinado de costas"><img src="img5/i-3.webp" alt="Loiro platinado visto de costas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: castanho com ondas"><img src="img5/i-4.webp" alt="Cliente com castanho e ondas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: castanho em camadas"><img src="img5/i-5.webp" alt="Cliente com castanho escuro em camadas" width="560" height="560" loading="lazy"></a><a href="https://www.instagram.com/bastosleonan/" target="_blank" rel="noopener" aria-label="Ver no Instagram: preto comprido"><img src="img5/i-6.webp" alt="Cliente com cabelo preto comprido" width="560" height="560" loading="lazy"></a></div>
   </section>
 
   <section class="marcacao" id="marcacao">
@@ -725,6 +761,7 @@ footer .kinora{max-width:1280px;margin:40px auto 0;padding-top:22px;border-top:1
 <script src="kit/lenis-1.3.15.min.js"></script>
 <script src="kit/three-0.181.2.min.js"></script>
 <script src="kit/kit.js"></script>
+<script src="frascos.js"></script>
 <script>
 KIT.iniciar();
 (function () {
@@ -776,7 +813,7 @@ KIT.iniciar();
       var m = mechas[i]; vez = i;
       mechas.forEach(function (x, k) { x.setAttribute("aria-selected", k === i ? "true" : "false"); x.tabIndex = k === i ? 0 : -1; });
       fotosC.forEach(function (f, k) { f.classList.toggle("ativa", k === i); });
-      cart.style.setProperty("--tom", m.dataset.tom); cart.style.setProperty("--claro", m.dataset.claro);
+      cart.style.setProperty("--tom", m.dataset.tom); cart.style.setProperty("--claro", m.dataset.claro); cart.style.setProperty("--luz", m.dataset.luz);
       palavraT.textContent = m.dataset.nome; cart.style.setProperty("--n", m.dataset.nome.length); atual.querySelector("b").textContent = m.dataset.nome; atual.querySelector("span").textContent = m.dataset.desc; legT.textContent = m.dataset.leg;
       if (foco) m.focus();
     };
